@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Cadastro de Alunos com Turmas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+        .header {
+            background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+        }
+        .card {
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .endpoint {
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            padding: 10px;
+            font-family: monospace;
+            margin: 10px 0;
+        }
+        .method-get { color: #0d6efd; }
+        .method-post { color: #198754; }
+        .method-put { color: #ffc107; }
+        .method-delete { color: #dc3545; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header text-center">
+            <h1 class="display-4">Sistema de Cadastro de Alunos com Turmas</h1>
+            <p class="lead">API RESTful com documentação Swagger</p>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h2 class="h5 mb-0">Turmas</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="endpoint">
+                            <span class="method-get">GET</span> /turmas - Listar todas as turmas
+                        </div>
+                        <div class="endpoint">
+                            <span class="method-post">POST</span> /turmas - Criar uma nova turma
+                        </div>
+                        <div class="endpoint">
+                            <span class="method-delete">DELETE</span> /turmas/:id - Deletar uma turma
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h2 class="h5 mb-0">Alunos</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="endpoint">
+                            <span class="method-get">GET</span> /alunos - Listar todos os alunos
+                        </div>
+                        <div class="endpoint">
+                            <span class="method-get">GET</span> /alunos?nome=Luis - Filtrar por nome
+                        </div>
+                        <div class="endpoint">
+                            <span class="method-get">GET</span> /alunos?turma=INFO4 - Filtrar por turma
+                        </div>
+                        <div class="endpoint">
+                            <span class="method-post">POST</span> /alunos - Criar um novo aluno
+                        </div>
+                        <div class="endpoint">
+                            <span class="method-put">PUT</span> /alunos/:id - Atualizar um aluno
+                        </div>
+                        <div class="endpoint">
+                            <span class="method-delete">DELETE</span> /alunos/:id - Deletar um aluno
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h2 class="h5 mb-0">Documentação Swagger</h2>
+            </div>
+            <div class="card-body text-center">
+                <p>Acesse a documentação completa da API com Swagger:</p>
+                <a href="/api-docs" class="btn btn-primary">Abrir Documentação Swagger</a>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-warning text-dark">
+                <h2 class="h5 mb-0">Testar Endpoints</h2>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <button class="btn btn-outline-primary me-2" onclick="testEndpoint('GET', '/turmas')">
+                        Listar Turmas
+                    </button>
+                    <button class="btn btn-outline-success me-2" onclick="testEndpoint('GET', '/alunos')">
+                        Listar Alunos
+                    </button>
+                    <button class="btn btn-outline-info" onclick="testEndpoint('GET', '/alunos?nome=Luis')">
+                        Buscar por Nome
+                    </button>
+                </div>
+                
+                <div id="result" class="mt-4">
+                    <h3 class="h5">Resposta da API:</h3>
+                    <pre id="apiResponse" class="bg-light p-3 border rounded">// O resultado aparecerá aqui</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function testEndpoint(method, endpoint, data = null) {
+            try {
+                const options = {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                };
+                
+                if (data && (method === 'POST' || method === 'PUT')) {
+                    options.body = JSON.stringify(data);
+                }
+                
+                const response = await fetch(`http://localhost:3000${endpoint}`, options);
+                const result = await response.json();
+                
+                document.getElementById('apiResponse').textContent = JSON.stringify(result, null, 2);
+            } catch (error) {
+                document.getElementById('apiResponse').textContent = `Erro: ${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html>
